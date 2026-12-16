@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/tez_granular_test.dir/tests/GranularTest.cpp.o -o tez_granular_test

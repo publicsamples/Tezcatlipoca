@@ -1,0 +1,2 @@
+/usr/bin/ar qc libTezAssets.a CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp.o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.o
+/usr/bin/ranlib libTezAssets.a

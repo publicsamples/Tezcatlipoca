@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/tez_stretch_test.dir/tests/StretchTest.cpp.o -o tez_stretch_test

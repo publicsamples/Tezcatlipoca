@@ -1,0 +1,5 @@
+crossfade_curves 36 6.3728e-05
+granular_voice_behaviour 36 0.0105674
+processor_record_reverse_clear 33 0.0168122
+stretch_pitch_speed 14 0.00238631
+---

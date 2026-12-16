@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/cmake_install.cmake",
+		"/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce/cmake_install.cmake",
+		"/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce/modules/cmake_install.cmake",
+		"/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce/extras/Build/cmake_install.cmake",
+		"/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce/extras/Build/juceaide/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
