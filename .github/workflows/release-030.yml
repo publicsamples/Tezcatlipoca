@@ -2,7 +2,7 @@ name: Temporary 0.3.0 release builds
 on:
   workflow_dispatch:
   push:
-    branches: [ 'codex/release-0.3.0-build' ]
+    branches: [ main ]
 permissions:
   contents: read
 jobs:
@@ -18,12 +18,21 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev xvfb xauth
+          sudo apt-get install -y libasound2-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev libx11-dev libxcomposite-dev libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev xvfb xauth openbox wmctrl
       - name: Build and test
         run: |
           cmake -S JUCE -B build-ci -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$GITHUB_WORKSPACE/juce-dependency"
           cmake --build build-ci --target Tezcatlipoca_VST3 tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test -j 2
-          xvfb-run -a ctest --test-dir build-ci --output-on-failure
+          xvfb-run -a sh -c '
+            openbox > /tmp/tez-openbox.log 2>&1 &
+            ready=0
+            for attempt in $(seq 1 15); do
+              if wmctrl -m >/dev/null 2>&1; then ready=1; break; fi
+              sleep 1
+            done
+            if [ "$ready" -ne 1 ]; then cat /tmp/tez-openbox.log; exit 1; fi
+            ctest --test-dir build-ci --output-on-failure
+          '
       - name: Package loose VST3
         run: |
           mkdir -p dist/linux

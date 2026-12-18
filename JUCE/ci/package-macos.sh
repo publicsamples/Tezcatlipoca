@@ -12,7 +12,7 @@ au="$GITHUB_WORKSPACE/build-ci/Tezcatlipoca_artefacts/Release/AU/Tezcatlipoca.co
 vst3="$GITHUB_WORKSPACE/build-ci/Tezcatlipoca_artefacts/Release/VST3/Tezcatlipoca.vst3"
 for bundle in "$au" "$vst3"; do
   [[ -d "$bundle" ]] || { echo "Missing bundle: $bundle" >&2; exit 1; }
-  lipo -verify_arch arm64 x86_64 "$bundle/Contents/MacOS/Tezcatlipoca"
+  lipo "$bundle/Contents/MacOS/Tezcatlipoca" -verify_arch arm64 x86_64
 done
 
 work="$(mktemp -d "$RUNNER_TEMP/tez-sign.XXXXXX")"
