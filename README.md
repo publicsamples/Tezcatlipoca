@@ -11,3 +11,7 @@ Imagine 8 tape recorders with crossfaders on both the input and output channels.
 
 ![Quetzalcoatl](https://raw.githubusercontent.com/publicsamples/Tezcatlipoca/main/Tezcatlipoca.png)
 
+
+## Building from source
+
+See [BUILDING.md](BUILDING.md) for macOS, Windows and Linux build instructions.

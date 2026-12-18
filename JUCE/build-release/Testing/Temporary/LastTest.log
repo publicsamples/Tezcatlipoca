@@ -1,17 +1,17 @@
-Start testing: Dec 18 21:04 GMT
+Start testing: Dec 18 21:17 GMT
 ----------------------------------------------------------
 1/4 Testing: crossfade_curves
 1/4 Test: crossfade_curves
 Command: "/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/tez_crossfade_test"
 Directory: /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release
-"crossfade_curves" start time: Dec 18 21:04 GMT
+"crossfade_curves" start time: Dec 18 21:17 GMT
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   0.01 sec
+Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"crossfade_curves" end time: Dec 18 21:04 GMT
+"crossfade_curves" end time: Dec 18 21:17 GMT
 "crossfade_curves" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -19,14 +19,14 @@ Test Passed.
 2/4 Test: granular_voice_behaviour
 Command: "/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/tez_granular_test"
 Directory: /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release
-"granular_voice_behaviour" start time: Dec 18 21:04 GMT
+"granular_voice_behaviour" start time: Dec 18 21:17 GMT
 Output:
 ----------------------------------------------------------
 <end of output>
 Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"granular_voice_behaviour" end time: Dec 18 21:04 GMT
+"granular_voice_behaviour" end time: Dec 18 21:17 GMT
 "granular_voice_behaviour" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -34,14 +34,14 @@ Test Passed.
 3/4 Test: processor_record_reverse_clear
 Command: "/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/tez_processor_test_artefacts/Release/tez_processor_test"
 Directory: /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release
-"processor_record_reverse_clear" start time: Dec 18 21:04 GMT
+"processor_record_reverse_clear" start time: Dec 18 21:17 GMT
 Output:
 ----------------------------------------------------------
 <end of output>
-Test time =   3.36 sec
+Test time =   3.25 sec
 ----------------------------------------------------------
 Test Passed.
-"processor_record_reverse_clear" end time: Dec 18 21:04 GMT
+"processor_record_reverse_clear" end time: Dec 18 21:17 GMT
 "processor_record_reverse_clear" time elapsed: 00:00:03
 ----------------------------------------------------------
 
@@ -49,15 +49,15 @@ Test Passed.
 4/4 Test: stretch_pitch_speed
 Command: "/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/tez_stretch_test"
 Directory: /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release
-"stretch_pitch_speed" start time: Dec 18 21:04 GMT
+"stretch_pitch_speed" start time: Dec 18 21:17 GMT
 Output:
 ----------------------------------------------------------
 <end of output>
 Test time =   0.05 sec
 ----------------------------------------------------------
 Test Passed.
-"stretch_pitch_speed" end time: Dec 18 21:04 GMT
+"stretch_pitch_speed" end time: Dec 18 21:17 GMT
 "stretch_pitch_speed" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 18 21:04 GMT
+End testing: Dec 18 21:17 GMT

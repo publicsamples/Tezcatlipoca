@@ -1,3 +1,5 @@
+> **Note:** The prototype notes below are historical and may not describe the current plug-in. For current build instructions, see [BUILDING.md](../BUILDING.md).
+
 # JUCE prototype
 
 Initial DAW-testable prototype; the HISE project remains alongside it.

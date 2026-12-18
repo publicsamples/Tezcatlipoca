@@ -23,11 +23,6 @@ juce_add_console_app(tez_processor_test PRODUCT_NAME "Tez Processor Test")
 target_sources(tez_processor_test PRIVATE tests/ProcessorTest.cpp)
 target_link_libraries(tez_processor_test PRIVATE Tezcatlipoca juce::juce_audio_utils juce::juce_dsp)
 target_compile_definitions(tez_processor_test PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
-# The integration test keeps several processors in its main stack frame.
-# MSVC's default 1 MiB stack is too small; this affects the test executable only.
-if(MSVC)
-  target_link_options(tez_processor_test PRIVATE "/STACK:67108864")
-endif()
 add_test(NAME processor_record_reverse_clear COMMAND tez_processor_test)
 add_executable(tez_stretch_test tests/StretchTest.cpp)
 add_test(NAME stretch_pitch_speed COMMAND tez_stretch_test)
