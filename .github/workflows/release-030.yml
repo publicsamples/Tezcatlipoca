@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   linux:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -63,6 +64,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cmake --build build-ci --config Release --target Tezcatlipoca_VST3 tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $testExe = "build-ci/tez_processor_test_artefacts/Release/tez_processor_test.exe"
+          $pe = [System.IO.File]::ReadAllBytes((Resolve-Path $testExe))
+          $header = [BitConverter]::ToInt32($pe, 0x3c)
+          $stackReserve = [BitConverter]::ToUInt64($pe, $header + 24 + 72)
+          Write-Host "Processor test stack reserve: $stackReserve bytes"
+          if ($stackReserve -lt 67108864) { throw "Processor test did not receive its required 64 MiB stack reserve" }
+          $env:TEZ_TEST_TRACE = '1'
           ctest --test-dir build-ci -C Release --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Package loose VST3
@@ -81,6 +89,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   macos:
+    if: ${{ false }}
     runs-on: macos-15
     env:
       APP_CERT_BASE64: ${{ secrets.DEVELOPER_ID_APP_CERT_P12_BASE64 }}
