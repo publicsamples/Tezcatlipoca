@@ -44,7 +44,7 @@ cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/LICENSE.txt" "$work/docs/SIGN
 cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/signalsmith-linear/LICENSE.txt" "$work/docs/SIGNALSMITH-LINEAR-LICENSE.txt"
 pkgbuild --component "$au" --install-location /Library/Audio/Plug-Ins/Components --identifier com.modularsamples.tezcatlipoca.au --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/au.pkg"
 pkgbuild --component "$vst3" --install-location /Library/Audio/Plug-Ins/VST3 --identifier com.modularsamples.tezcatlipoca.vst3 --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/vst3.pkg"
-pkgbuild --root "$work/docs" --install-location '/Library/Application Support/Modularsamples/Tezcatlipoca' --identifier com.modularsamples.tezcatlipoca.notices --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/notices.pkg"
+pkgbuild --root "$work/docs" --install-location '/Library/Application Support/modularsamples/Tezcatlipoca' --identifier com.modularsamples.tezcatlipoca.notices --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/notices.pkg"
 installer="$GITHUB_WORKSPACE/dist/Tezcatlipoca-0.3.0-macOS-Universal.pkg"
 productbuild --package "$work/au.pkg" --package "$work/vst3.pkg" --package "$work/notices.pkg" --sign "$installer_identity" --keychain "$keychain" "$installer"
 pkgutil --check-signature "$installer"

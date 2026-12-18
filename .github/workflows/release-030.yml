@@ -7,7 +7,6 @@ permissions:
   contents: read
 jobs:
   linux:
-    if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -83,7 +82,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   macos:
-    if: ${{ false }}
     runs-on: macos-15
     env:
       APP_CERT_BASE64: ${{ secrets.DEVELOPER_ID_APP_CERT_P12_BASE64 }}
