@@ -73,7 +73,19 @@ juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: juce_binarydata_TezAs
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/mask.png
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/eye.png
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/Montserrat-Medium.ttf
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData.h"
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/standard-book-webfont.ttf
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/standard-bold-webfont.ttf
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/DELETE.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/Clear.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/SAVEAS.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/TAPE.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/SYNC.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/freeze.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/SCAN.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/TransportLock.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/LIMIT.svg
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp: /Users/rick/Documents/GitHub/Tezcatlipoca/Images/ButtonIcons/FinishedFixedTake-ROTATESOARROWPOINTSRIGHT.svg
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp, juce_binarydata_TezAssets/JuceLibraryCode/BinaryData.h"
 	cd /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE && /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce/tools/extras/Build/juceaide/juceaide_artefacts/Custom/juceaide binarydata BinaryData BinaryData.h /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/input_file_list
 
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
@@ -81,6 +93,42 @@ juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp: juce_binarydata_TezAs
 
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp
 
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData.h: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
 	@$(CMAKE_COMMAND) -E touch_nocreate juce_binarydata_TezAssets/JuceLibraryCode/BinaryData.h
@@ -130,11 +178,191 @@ CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.c
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.s
 
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o: CMakeFiles/TezAssets.dir/flags.make
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o: CMakeFiles/TezAssets.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o -MF CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o.d -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o -c /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp > CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i
+
+CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp -o CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s
+
 # Object files for target TezAssets
 TezAssets_OBJECTS = \
 "CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.o" \
 "CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp.o" \
-"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.o"
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o" \
+"CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o"
 
 # External object files for target TezAssets
 TezAssets_EXTERNAL_OBJECTS =
@@ -142,9 +370,21 @@ TezAssets_EXTERNAL_OBJECTS =
 libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.o
 libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp.o
 libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o
+libTezAssets.a: CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o
 libTezAssets.a: CMakeFiles/TezAssets.dir/build.make
 libTezAssets.a: CMakeFiles/TezAssets.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libTezAssets.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX static library libTezAssets.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/TezAssets.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/TezAssets.dir/link.txt --verbose=$(VERBOSE)
 
@@ -158,8 +398,20 @@ CMakeFiles/TezAssets.dir/clean:
 
 CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData.h
 CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp
 CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp
 CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp
+CMakeFiles/TezAssets.dir/depend: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp
 	cd /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release /Users/rick/Documents/GitHub/Tezcatlipoca/JUCE/build-release/CMakeFiles/TezAssets.dir/DependInfo.cmake "--color=$(COLOR)" TezAssets
 .PHONY : CMakeFiles/TezAssets.dir/depend
 

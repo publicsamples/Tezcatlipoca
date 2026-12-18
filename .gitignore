@@ -11,3 +11,18 @@
 /DspNetworks/Binaries
 /DspNetworks/Binaries/Builds
 /JUCE/build-release
+
+# Generated JUCE builds and release binaries
+/JUCE/build*/
+/JUCE/release/
+/release/
+*.component/
+*.vst3/
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.dylib
+*.so
+.DS_Store

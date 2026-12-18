@@ -1575,6 +1575,150 @@ juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.s
 .PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.cpp.s
 
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.cpp.s
+
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.cpp.o
 .PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.o
 
@@ -1622,6 +1766,150 @@ juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.s: juce_binarydata_TezAsse
 juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.s
 .PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.cpp.s
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.o: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.o
+
+# target to build an object file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.o
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.i: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.i
+
+# target to preprocess a source file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.i
+
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.s: juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.s
+
+# target to generate assembly for a file
+juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/TezAssets.dir/build.make CMakeFiles/TezAssets.dir/juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s
+.PHONY : juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.cpp.s
 
 tests/CrossfadeTest.o: tests/CrossfadeTest.cpp.o
 .PHONY : tests/CrossfadeTest.o
@@ -1881,12 +2169,48 @@ help:
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.o"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.i"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData1.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData10.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData11.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData12.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData13.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData14.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData15.s"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.o"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.i"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData2.s"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.o"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.i"
 	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData3.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData4.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData5.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData6.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData7.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData8.s"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.o"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.i"
+	@echo "... juce_binarydata_TezAssets/JuceLibraryCode/BinaryData9.s"
 	@echo "... tests/CrossfadeTest.o"
 	@echo "... tests/CrossfadeTest.i"
 	@echo "... tests/CrossfadeTest.s"

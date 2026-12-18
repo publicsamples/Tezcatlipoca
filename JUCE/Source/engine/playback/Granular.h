@@ -58,20 +58,24 @@ public:
             remaining+=interval;
         }
         remaining-=1.0;
-        std::array<float,2> output{}; float totalWindow=0.0f;
+        std::array<float,2> output{}; float totalWindow=0.0f, windowPower=0.0f;
         for(auto& g:grains) if(g.active) {
             // Use a zero-valued first and last sample for click-free grains.
             if(render) {
                 const float phase=(float)g.age/(float)(g.length-1);
-                const float envelope=window==1 ? 1.0f-std::abs(2.0f*phase-1.0f)
-                    : 0.5f-0.5f*(float)g.cosPhase;
+                const float cosine=(float)g.cosPhase;
+                float envelope=0.5f-0.5f*cosine; // Hann
+                if(window==1) envelope=1.0f-std::abs(2.0f*phase-1.0f); // Triangle
+                else if(window==2) envelope=std::sqrt(std::max(0.0f,envelope)); // Sine
+                else if(window==3) envelope=std::max(0.0f,0.42f-0.5f*cosine+0.08f*(2.0f*cosine*cosine-1.0f)); // Blackman
+                else if(window==4) envelope=std::clamp(std::min(phase,1.0f-phase)*10.0f,0.0f,1.0f); // Gate with 10% edge fades
                 const float left=read(0,g.position), right=read(1,g.position);
                 const float pan=(float)g.pan;
                 const float norm=(float)g.panNorm;
                 const float outLeft=pan>=0 ? left*(1.0f-pan)*norm : (left-right*pan)*norm;
                 const float outRight=pan>=0 ? (right+left*pan)*norm : right*(1.0f+pan)*norm;
                 output[0]+=outLeft*envelope; output[1]+=outRight*envelope;
-                totalWindow+=envelope;
+                totalWindow+=envelope; windowPower+=envelope*envelope;
             }
             if(g.smoothing>0) { g.pan+=g.panStep; g.panNorm=1.0/std::sqrt(1.0+g.pan*g.pan); g.increment+=g.incrementStep; if(--g.smoothing==0) { g.pan=g.targetPan; g.increment=g.targetIncrement; } }
             const double nextCos=g.cosPhase*g.cosStep-g.sinPhase*g.sinStep;
@@ -81,7 +85,10 @@ public:
             while(g.position<0.0) g.position+=loopLength;
             if(++g.age>=g.length) g.active=false;
         }
-        const float gain=1.0f/std::max(1.0f,totalWindow);
+        // Power compensation helps independent grains remain audible. Cap it
+        // at twice the old weighted average so coherent grains cannot grow
+        // without bound as the grain count rises.
+        const float gain=std::min(1.0f/std::max(1.0f,std::sqrt(windowPower)),2.0f/std::max(1.0f,totalWindow));
         output[0]*=gain; output[1]*=gain; return output;
     }
 private:

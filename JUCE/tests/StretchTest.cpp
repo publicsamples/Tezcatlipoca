@@ -24,12 +24,14 @@ int main() {
         }
     }
     // A one-second loop at 120 BPM fits a quarter note at 2x and a half note at 1x.
-    if (std::abs(stretchTempoSpeed(8000,8000,120,10,1)-2.0)>0.00001 ||
-        std::abs(stretchTempoSpeed(8000,8000,120,7,1)-1.0)>0.00001 ||
-        std::abs(stretchTempoSpeed(8000,8000,60,10,1)-1.0)>0.00001 ||
-        std::abs(stretchTempoSpeed(8000,8000,120,10,0)-0.5)>0.00001) {
+    if (std::abs(stretchTempoSpeed(8000,8000,120,12,1)-2.0)>0.00001 ||
+        std::abs(stretchTempoSpeed(8000,8000,120,9,1)-1.0)>0.00001 ||
+        std::abs(stretchTempoSpeed(8000,8000,60,12,1)-1.0)>0.00001 ||
+        std::abs(stretchTempoSpeed(8000,8000,120,12,0)-(2.0/512.0))>0.00001) {
         std::cerr << "tempo division or depth mapping failed\n"; return 1;
     }
+    for(float depth : {0.0f,0.25f,0.5f,1.0f}) if(stretchTempoBeats(0,depth)!=512.0) { std::cerr<<"lowest division changed with depth\n"; return 1; }
+    if(stretchTempoBeats(12,1)!=1.0 || stretchTempoBeats(12,0)!=512.0 || migrateStretchDivision(5)!=7 || migrateStretchDivision(10)!=12 || migrateStretchDivision(23)!=12) { std::cerr<<"stretch range or migration failed\n"; return 1; }
     // Ratios beyond the old 0.25–4x limit must still traverse at the requested rate.
     for(double speed:{0.05,8.0,20.0}) {
         StretchLane lane; lane.prepare(sampleRate); int consumed=0;
@@ -47,5 +49,10 @@ int main() {
       }
       if(inPhase<100 || std::abs(quadrature)>inPhase*0.25) { std::cerr << "transport phase alignment failed\n"; return 1; }
     }
+    // A frozen Signalsmith scrub must stay audible and respond to position.
+    { StretchLane lane; lane.prepare(sampleRate); auto read=[](int,double p){return float((p<4000?0.2:0.8)*std::sin(2*3.141592653589793*200*p/sampleRate));}; double energy[3]={}; const double positions[3]={0.25,0.75,0.25}; for(int k=0;k<3;++k) for(int n=0;n<16000;++n) { const float y=lane.process(8000,false,0,1,read,-1,true,positions[k])[0]; if(n>=8000) energy[k]+=y*y; } if(!(energy[1]>energy[0]*5 && energy[1]>energy[2]*5 && energy[0]>1)) { std::cerr<<"frozen spectral scrub position failed\n"; return 1; } }
+    // Scrub quality limits analysis refreshes without changing the selected
+    // position for a stationary scrub.
+    { int reads[3]={}; for(int quality=0;quality<3;++quality) { StretchLane lane; lane.prepare(sampleRate); for(int n=0;n<8192;++n) { const double position=0.2*std::sin(2*3.141592653589793*n/8000.0); auto y=lane.process(8000,false,0,1,[&](int,double p){++reads[quality]; return float(std::sin(2*3.141592653589793*200*p/8000));},-1,true,position,quality); if(!std::isfinite(y[0])) return 1; } } if(!(reads[0]>reads[1]*2 && reads[1]>reads[2]*2)) { std::cerr<<"scrub quality did not reduce analysis refreshes\n"; return 1; } }
     return 0;
 }

@@ -2,16 +2,24 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_dsp/juce_dsp.h>
 #include <array>
+#include <unordered_map>
 #include "engine/modulation/Lfo.h"
 #include "engine/playback/Granular.h"
 #include "engine/playback/GrainTraversal.h"
 #include "engine/playback/Stretch.h"
+#include "engine/playback/Tape.h"
+#include "engine/playback/LiveInput.h"
+#include "engine/effects/TempoDelay.h"
+#include "engine/effects/ColorFx.h"
+#include "engine/effects/DigitalReverb.h"
+#include "engine/effects/Chorus.h"
+#include "engine/effects/ModulationFx.h"
 
 class TezProcessor : public juce::AudioProcessor, private juce::Timer
 {
 public:
     TezProcessor();
-    ~TezProcessor() override { stopTimer(); }
+    ~TezProcessor() override { stopTimer(); delayWorker.stopThread(-1); }
     const juce::String getName() const override { return "Tezcatlipoca"; }
     void prepareToPlay (double, int) override;
     void releaseResources() override {}
@@ -31,40 +39,71 @@ public:
     void setStateInformation (const void*, int) override;
     juce::AudioProcessorValueTreeState state;
     static juce::AudioProcessorValueTreeState::ParameterLayout makeParameters();
+    static juce::StringArray modulationTargetIds();
+    static juce::StringArray modulationTargetNames();
+    bool addModulationRoute(int modulator, const juce::String& targetId);
     void requestClear(int lane) noexcept { if (lane >= 0 && lane < 8) clearRequests.fetch_or(1u << static_cast<unsigned>(lane), std::memory_order_relaxed); }
-    void requestClearSelected() noexcept { requestClear(selectedPlaybackLane.load(std::memory_order_relaxed)); }
+    void requestClearAll() noexcept { clearRequests.fetch_or(0xffu, std::memory_order_relaxed); }
     std::atomic<unsigned> availableInputBuses { 1 };
+    std::atomic<unsigned> fixedLengthTooLong { 0 };
+    std::atomic<double> recordingTempo { 0.0 };
+    void constrainRecordLengths();
     std::array<std::atomic<float>, 256> scopeSamples {};
     std::atomic<unsigned> scopeWrite { 0 };
+    std::array<std::array<std::atomic<float>,64>,8> recordScopes {}, playbackScopes {};
+    std::array<std::array<std::atomic<float>,256>,4> modScopes {};
+    std::atomic<unsigned> modScopeWrite { 0 };
+    std::array<std::array<std::atomic<float>,256>,4> modDisplaySamples {};
+    std::array<std::atomic<unsigned>,4> modDisplayWrite {};
+    std::array<std::atomic<float>,4> modPhase {};
+    std::array<std::atomic<bool>,8> playbackScopeActive {};
+    std::atomic<float> recordModPosition { -1.0f }, playbackModPosition { -1.0f };
+    std::array<std::atomic<float>,512> modulationPositions {};
     void servicePendingDisarms(); // message thread only
 private:
-    struct Lane { juce::AudioBuffer<float> audio, capture; GranularLane granular; GrainTraversal grainTraversal; StretchLane stretch; int visitCount=0, length=0, write=0, start=0; double read=0, oldRead=0; int directionFade=0; bool directionReverse=false, oldReverse=false, recording=false, latchSpent=false, clearHold=false; };
+    struct Lane { juce::AudioBuffer<float> audio, capture; GranularLane granular; GrainTraversal grainTraversal; StretchLane stretch; LiveInputLane live; TapeLane tape; int visitCount=0, length=0, write=0, start=0, fixedTarget=0; double read=0, oldRead=0; int directionFade=0; bool directionReverse=false, oldReverse=false, recording=false, latchSpent=false, clearHold=false, fixedCapture=false, fixedSawLeave=false, fixedBlocked=false, playbackActive=false, playbackRetriggerPending=false; };
     std::array<Lane, 8> lanes;
     std::array<std::array<juce::dsp::StateVariableTPTFilter<float>, 8>, 2> filters;
+    std::array<std::array<TempoDelay,8>,2> delays;
+    std::array<std::array<ColorFx,8>,2> colorFx;
+    std::array<std::array<DigitalReverb,8>,2> reverbs;
+    std::array<std::array<Chorus,8>,2> choruses;
+    std::array<std::array<std::array<ModulationFx,8>,2>,2> modulationFx;
+    struct DelayWorker : juce::Thread { explicit DelayWorker(TezProcessor& p):juce::Thread("Tez delay allocation"), owner(p) {} void run() override { while(!threadShouldExit()) { for(auto& stage:owner.delays) for(auto& delay:stage) { if(threadShouldExit()) return; delay.serviceGrowth(); } wait(30); } } TezProcessor& owner; };
+    DelayWorker delayWorker { *this };
     std::atomic<unsigned> clearRequests { 0 };
     std::atomic<unsigned> pendingDisarms { 0 };
     std::array<juce::RangedAudioParameter*,8> armParameters {};
     void timerCallback() override;
-    juce::SmoothedValue<float> inputGainSmooth, outputGainSmooth, mixSmooth;
-    std::array<juce::SmoothedValue<float>, 8> playbackGains;
-    std::array<juce::SmoothedValue<float>, 8> playbackSpeeds, engineBlend;
+    juce::SmoothedValue<float> inputGainSmooth, outputGainSmooth, mixSmooth, liveFeedbackSmooth;
+    std::array<juce::SmoothedValue<float>, 8> playbackGains, laneOutputGains;
+    std::array<juce::SmoothedValue<float>, 8> playbackSpeeds, engineBlend, tapePitch, liveWindowSmooth, liveMixDetuneBlend;
     std::atomic<int> selectedPlaybackLane { 0 };
     std::array<quetz::modulation::Lfo,4> lfos;
-    struct ModRefs { std::atomic<float>* shape{}; std::atomic<float>* rate{}; std::atomic<float>* sync{}; std::atomic<float>* division{}; std::atomic<float>* modifier{}; std::atomic<float>* record{}; std::atomic<float>* play{}; std::atomic<float>* positionDepth{}; std::atomic<float>* attack{}; std::atomic<float>* release{}; std::atomic<float>* inputGain{}; std::atomic<float>* source{}; std::atomic<float>* trigger{}; std::atomic<float>* note{}; std::atomic<float>* oneShot{}; std::array<std::atomic<float>*,8> points{}; };
+    struct ModRefs { std::atomic<float>* shape{}; std::atomic<float>* rate{}; std::atomic<float>* sync{}; std::atomic<float>* division{}; std::atomic<float>* modifier{}; std::atomic<float>* record{}; std::atomic<float>* play{}; std::atomic<float>* positionDepth{}; std::atomic<float>* attack{}; std::atomic<float>* release{}; std::atomic<float>* inputGain{}; std::atomic<float>* source{}; std::atomic<float>* trigger{}; std::atomic<float>* note{}; std::atomic<float>* oneShot{}; std::array<std::atomic<float>*,8> points{}; std::atomic<float>* stepCount{}; std::array<std::atomic<float>*,16> sequence{}; std::atomic<float>* tableCount{}; std::array<std::atomic<float>*,16> tableX{},tableY{},tableCurve{}; };
     std::array<ModRefs,4> modRefs;
+    struct RouteRefs { std::atomic<float>* target{}; std::atomic<float>* depth{}; std::atomic<float>* bipolar{}; };
+    std::array<std::array<RouteRefs,8>,4> routeRefs {};
+    std::unordered_map<const std::atomic<float>*,int> matrixParameterIndices;
+    std::unordered_map<const std::atomic<float>*,int> fxSharedTargetIndices;
+    std::vector<juce::RangedAudioParameter*> matrixParameters;
     std::array<float,4> envelope{};
-    std::array<float,2> previousWet{};
-    struct FxRefs { std::atomic<float>* type{}; std::atomic<float>* q{}; std::atomic<float>* mix{}; std::array<std::atomic<float>*,8> cutoff{}; };
+    std::array<float,2> previousWet{}, previousSelector{};
+    std::array<std::array<float,2>,8> previousPlaybackLane{};
+    struct FxRefs { std::atomic<float>* type{}; std::atomic<float>* q{}; std::atomic<float>* mix{}; std::atomic<float>* delayFeedback{}; std::atomic<float>* delaySync{}; std::atomic<float>* driveTone{}; std::atomic<float>* crushRate{}; std::atomic<float>* reverbDecay{}; std::atomic<float>* reverbDamping{}; std::atomic<float>* chorusSync{}; std::atomic<float>* chorusRange{}; std::array<std::atomic<float>*,2> delayVariantSync{},delayVariantFeedback{}; std::array<std::array<std::atomic<float>*,8>,2> delayVariantTime{},delayVariantMs{}; std::array<std::atomic<float>*,2> modSync{},modDepth{},modFeedback{}; std::array<std::array<std::atomic<float>*,8>,2> modRate{},modMs{}; std::array<std::atomic<float>*,8> cutoff{}, delayTime{}, delayMs{}, drive{}, bits{}, reverbSize{}, chorusRate{}, chorusMs{}; };
     std::array<FxRefs,2> fxRefs;
-    std::array<std::atomic<float>*,8> arms{}, reverses{}, recordLevels{}, speeds{}, inputSources{}, playLengths{}, recordLengths{}, grainPitch{}, grainSize{}, grainMs{}, grainPosition{}, stretchDivisions{};
+    std::array<std::atomic<float>*,8> arms{}, liveMutes{}, reverses{}, recordLevels{}, laneOutputLevels{}, speeds{}, inputSources{}, playLengths{}, recordLengths{}, grainPitch{}, grainSize{}, grainMs{}, grainPosition{}, stretchDivisions{}, liveWindows{}, tapeDrifts{}, tapeDivisions{};
     std::array<double,8> lastStretchBeats {};
     std::array<float,4> modOutput {};
-    int modulationTick = 0, lastEngine = -1; bool lastStretchLock = false, lastGrainFreeze = false;
+    std::array<double,4> modDisplayCountdown {};
+    int modulationTick = 0, lastEngine = -1, lastLiveEngine = -1, lastRecordMode = -1; bool lastStretchLock = false, lastGrainFreeze = false;
     std::array<int,4> lastTrigger { -1,-1,-1,-1 };
     std::array<bool,4> lastSync {}, triggered {};
     bool wasPlaying = false, hadPpq = false;
     double expectedPpq = 0.0;
     int modulatedRecord = 0;
+    std::array<bool,512> previousModulationIndicators {};
+    float limiterGain = 1.0f;
     double rate = 44100;
     float param (const juce::String& id) const { return state.getRawParameterValue(id)->load(); }
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (TezProcessor)

@@ -79340,6 +79340,18 @@ const char* getNamedResource (const char* resourceNameUTF8, int& numBytes)
         case 0x106a9256:  numBytes = 5545265; return mask_png;
         case 0xb30beb1b:  numBytes = 251765; return eye_png;
         case 0xdea926c9:  numBytes = 198104; return MontserratMedium_ttf;
+        case 0xd7586e64:  numBytes = 45280; return standardbookwebfont_ttf;
+        case 0xd5f3d548:  numBytes = 43852; return standardboldwebfont_ttf;
+        case 0x862b99d0:  numBytes = 1854; return DELETE_svg;
+        case 0x2bb6d552:  numBytes = 1558; return Clear_svg;
+        case 0x748c7494:  numBytes = 3410; return SAVEAS_svg;
+        case 0x10d4b9c7:  numBytes = 2148; return TAPE_svg;
+        case 0x9b033ac0:  numBytes = 647; return SYNC_svg;
+        case 0x0c5404bc:  numBytes = 1426; return freeze_svg;
+        case 0xf9a625a2:  numBytes = 1040; return SCAN_svg;
+        case 0x83438779:  numBytes = 855; return TransportLock_svg;
+        case 0x0e24fbc0:  numBytes = 2707; return LIMIT_svg;
+        case 0x3fa24ab5:  numBytes = 767; return FinishedFixedTakeROTATESOARROWPOINTSRIGHT_svg;
         default: break;
     }
 
@@ -79351,14 +79363,38 @@ const char* namedResourceList[] =
 {
     "mask_png",
     "eye_png",
-    "MontserratMedium_ttf"
+    "MontserratMedium_ttf",
+    "standardbookwebfont_ttf",
+    "standardboldwebfont_ttf",
+    "DELETE_svg",
+    "Clear_svg",
+    "SAVEAS_svg",
+    "TAPE_svg",
+    "SYNC_svg",
+    "freeze_svg",
+    "SCAN_svg",
+    "TransportLock_svg",
+    "LIMIT_svg",
+    "FinishedFixedTakeROTATESOARROWPOINTSRIGHT_svg"
 };
 
 const char* originalFilenames[] =
 {
     "mask.png",
     "eye.png",
-    "Montserrat-Medium.ttf"
+    "Montserrat-Medium.ttf",
+    "standard-book-webfont.ttf",
+    "standard-bold-webfont.ttf",
+    "DELETE.svg",
+    "Clear.svg",
+    "SAVEAS.svg",
+    "TAPE.svg",
+    "SYNC.svg",
+    "freeze.svg",
+    "SCAN.svg",
+    "TransportLock.svg",
+    "LIMIT.svg",
+    "FinishedFixedTake-ROTATESOARROWPOINTSRIGHT.svg"
 };
 
 const char* getNamedResourceOriginalFilename (const char* resourceNameUTF8);

@@ -94,7 +94,7 @@ float Lfo::process (const LfoParameters& parameters, bool evaluateOutput) noexce
         case LfoShape::table: lastOutput = parameters.table.valueAt (p) * 2.0f - 1.0f; break;
         case LfoShape::step:
         {
-            const auto count = std::clamp (parameters.stepCount, 2, 16);
+            const auto count = std::clamp (parameters.stepCount, 1, 16);
             const auto index = std::min (count - 1, static_cast<int> (p * static_cast<float> (count)));
             lastOutput = std::clamp (parameters.steps[static_cast<size_t> (index)], 0.0f, 1.0f) * 2.0f - 1.0f;
             break;
