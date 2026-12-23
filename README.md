@@ -6,8 +6,8 @@ Imagine 8 tape recorders with crossfaders on both the input and output channels.
 # Features 
 
 - 8 crossfadeable buffers  
-- 3 Delay modes. Tape, granular & stretch
--  Multi-stage filter and pan
+- 3 buffer modes. Tape, granular & stretch
+-  Multi-stage FX
 
 ![Quetzalcoatl](https://raw.githubusercontent.com/publicsamples/Tezcatlipoca/main/Tezcatlipoca.png)
 
