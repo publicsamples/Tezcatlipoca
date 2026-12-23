@@ -45,12 +45,49 @@ mkdir -p "$work/docs" "$GITHUB_WORKSPACE/dist"
 cp "$GITHUB_WORKSPACE/LICENSE.txt" "$work/docs/LICENSE.txt"
 cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/LICENSE.txt" "$work/docs/SIGNALSMITH-STRETCH-LICENSE.txt"
 cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/signalsmith-linear/LICENSE.txt" "$work/docs/SIGNALSMITH-LINEAR-LICENSE.txt"
-pkgbuild --component "$au" --install-location /Library/Audio/Plug-Ins/Components --identifier com.modularsamples.tezcatlipoca.au --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/au.pkg"
-pkgbuild --component "$vst3" --install-location /Library/Audio/Plug-Ins/VST3 --identifier com.modularsamples.tezcatlipoca.vst3 --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/vst3.pkg"
-pkgbuild --component "$app" --install-location /Applications --identifier com.modularsamples.tezcatlipoca.standalone --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/app.pkg"
+# Pin each bundle to its intended destination. Without a component plist,
+# Installer can relocate a package to a development build with the same ID.
+package_component() {
+  local bundle="$1" destination="$2" identifier="$3" output="$4"
+  local staging="$work/staging-$output" components="$work/components-$output.plist"
+  mkdir -p "$staging"
+  ditto "$bundle" "$staging/$(basename "$bundle")"
+  pkgbuild --analyze --root "$staging" "$components"
+  python3 - "$components" <<'PYTHON'
+import plistlib
+import sys
+
+path = sys.argv[1]
+with open(path, "rb") as source:
+    components = plistlib.load(source)
+def pin(items):
+    for item in items:
+        item["BundleIsRelocatable"] = False
+        pin(item.get("ChildBundles", []))
+pin(components)
+with open(path, "wb") as output:
+    plistlib.dump(components, output)
+PYTHON
+  pkgbuild --root "$staging" --component-plist "$components" --install-location "$destination" --identifier "$identifier" --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/$output.pkg"
+}
+package_component "$au" /Library/Audio/Plug-Ins/Components com.modularsamples.tezcatlipoca.au au
+package_component "$vst3" /Library/Audio/Plug-Ins/VST3 com.modularsamples.tezcatlipoca.vst3 vst3
+package_component "$app" /Applications com.modularsamples.tezcatlipoca.standalone app
 pkgbuild --root "$work/docs" --install-location '/Library/Application Support/modularsamples/Tezcatlipoca' --identifier com.modularsamples.tezcatlipoca.notices --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/notices.pkg"
 installer="$GITHUB_WORKSPACE/dist/Tezcatlipoca-0.3.1-macOS-Universal.pkg"
-productbuild --package "$work/au.pkg" --package "$work/vst3.pkg" --package "$work/app.pkg" --package "$work/notices.pkg" --sign "$installer_identity" --keychain "$keychain" "$installer"
+productbuild --synthesize --package "$work/au.pkg" --package "$work/vst3.pkg" --package "$work/app.pkg" --package "$work/notices.pkg" "$work/Distribution.xml"
+python3 - "$work/Distribution.xml" <<'PYTHON'
+import sys
+import xml.etree.ElementTree as ET
+
+path = sys.argv[1]
+tree = ET.parse(path)
+title = ET.Element("title")
+title.text = "Tezcatlipoca"
+tree.getroot().insert(0, title)
+tree.write(path, encoding="utf-8", xml_declaration=True)
+PYTHON
+productbuild --distribution "$work/Distribution.xml" --package-path "$work" --sign "$installer_identity" --keychain "$keychain" "$installer"
 pkgutil --check-signature "$installer"
 xcrun notarytool submit "$installer" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --wait
 xcrun stapler staple "$installer"
