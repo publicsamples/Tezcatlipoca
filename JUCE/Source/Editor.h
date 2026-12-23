@@ -10,6 +10,11 @@ public:
     std::function<void(const juce::MouseEvent&,int)> packGesture;
     std::function<double(double)> snapControl;
     std::function<double(double)> effectiveValue;
+    std::function<double(double,double)> effectiveValueWithDepth;
+    std::function<double()> visualMinimum, visualMaximum;
+    double proportionOfLengthToValue(double p) override { if(visualMinimum) return visualMinimum()+((visualMaximum?visualMaximum():getMaximum())-visualMinimum())*p; return juce::Slider::proportionOfLengthToValue(p); }
+    double valueToProportionOfLength(double v) override { if(visualMinimum) { const auto lo=visualMinimum(); const auto hi=visualMaximum?visualMaximum():getMaximum(); return std::abs(hi-lo)>1.0e-9?juce::jlimit(0.0,1.0,(v-lo)/(hi-lo)):0.0; } return juce::Slider::valueToProportionOfLength(v); }
+    TezSlider* depthIndicator=nullptr;
     juce::String displayedText(double value) { return getTextFromValue(effectiveValue?effectiveValue(value):value); }
     juce::String modulationTarget;
     std::function<void(const juce::String&)> showModulationMenu;
@@ -48,7 +53,30 @@ public:
         menu.addSubMenu("Inputs",inputs); menu.addSubMenu("Playback",playback);
         if(getSelectedId()==18) menu.addItem(18,"Legacy Playback Sum",true,true);
         juce::Component::SafePointer<TezSourceMenu> safe(this);
-        menu.showMenuAsync(juce::PopupMenu::Options().withMinimumWidth(240).withStandardItemHeight(32).withMaximumNumColumns(1).withTargetComponent(this),[safe](int id){ if(safe && id>0) safe->setSelectedId(id,juce::sendNotificationSync); });
+        menu.showMenuAsync(juce::PopupMenu::Options().withMinimumWidth(240).withStandardItemHeight(32).withMaximumNumColumns(1).withTargetComponent(this),[safe](int id){ if(!safe) return; safe->hidePopup(); if(id>0) safe->setSelectedId(id,juce::sendNotificationSync); });
+    }
+};
+// In standalone the compact field shows channel numbers, while the popup
+// exposes the selected device's full channel names and mono/stereo choices.
+class TezInputMenu : public juce::ComboBox {
+public:
+    TezProcessor* processor=nullptr; int lane=0; bool standalone=false;
+    void refreshStandalone() {
+        if(!standalone || !processor) return; juce::StringArray names; juce::BigInteger active; processor->getStandaloneDeviceInputs(names,active);
+        clear(juce::dontSendNotification); int firstMono=-1, firstPair=-1;
+        for(int i=0;i<names.size();++i) { const int id=2*i+1; addItem(juce::String(i+1),id); setItemEnabled(id,active[i]); if(active[i] && firstMono<0) firstMono=2*i; }
+        for(int i=0;i+1<names.size();i+=2) { const int id=2*i+2; addItem(juce::String(i+1)+"/"+juce::String(i+2),id); const bool enabled=active[i] && active[i+1]; setItemEnabled(id,enabled); if(enabled && firstPair<0) firstPair=2*i+1; }
+        int selected=processor->standaloneSources[(size_t)lane].load(std::memory_order_relaxed); if(selected<0) { selected=firstPair>=0?firstPair:firstMono; if(selected>=0) processor->standaloneSources[(size_t)lane].store(selected,std::memory_order_relaxed); }
+        if(selected>=0) { if(indexOfItemId(selected+1)<0) { addItem("-",selected+1); setItemEnabled(selected+1,false); } setSelectedId(selected+1,juce::dontSendNotification); }
+    }
+    void showPopup() override {
+        if(!standalone || !processor) { juce::ComboBox::showPopup(); return; }
+        juce::StringArray names; juce::BigInteger active; processor->getStandaloneDeviceInputs(names,active);
+        juce::PopupMenu menu,mono,stereo; menu.setLookAndFeel(&getLookAndFeel());
+        for(int i=0;i<names.size();++i) { const int id=2*i+1; mono.addItem(id,juce::String(i+1)+"  "+names[i],active[i],getSelectedId()==id); }
+        for(int i=0;i+1<names.size();i+=2) { const int id=2*i+2; stereo.addItem(id,juce::String(i+1)+" / "+juce::String(i+2)+"  "+names[i]+" / "+names[i+1],active[i] && active[i+1],getSelectedId()==id); }
+        menu.addSubMenu("Mono",mono); menu.addSubMenu("Stereo",stereo); juce::Component::SafePointer<TezInputMenu> safe(this);
+        menu.showMenuAsync(juce::PopupMenu::Options().withMinimumWidth(240).withStandardItemHeight(32).withMaximumNumColumns(1).withTargetComponent(this),[safe](int id){ if(!safe) return; safe->hidePopup(); if(id>0) safe->setSelectedId(id,juce::sendNotificationSync); });
     }
 };
 class TezModScope : public juce::Component {
@@ -187,7 +215,6 @@ private:
     juce::ComboBox presetMenu, overlayFxPosition;
     juce::TextButton settingsButton {"SETTINGS"}, presetSave {"SAVE"};
     std::unique_ptr<juce::TooltipWindow> tooltipWindow;
-    std::unique_ptr<juce::FileChooser> presetChooser;
     juce::Component::SafePointer<juce::AlertWindow> saveDialog;
     juce::Array<juce::File> presetFiles;
     juce::File currentPreset;
@@ -196,7 +223,6 @@ private:
     void showSettingsMenu();
     void showSavePresetDialog();
     void saveNamedPreset(const juce::String& name);
-    void importPreset();
     void deleteCurrentPreset();
     juce::Typeface::Ptr typeface;
     TezSlider record, play, mix, input, output;
@@ -204,11 +230,13 @@ private:
     TezSlider grainGlobalSize, liveFeedback, tapeDirt, tapeQuality, tapeFeedback, tapeDivisionDepth, tapeDriftDepth, grainDensity, panSpread, detuneSpread, lanePanSpread, laneDetuneSpread, pitchDepth, pitchMinimum, tapeDivisionMinimum, sizeDepth, positionDepth, stretchSpeedDepth, inputDepth, laneOutputDepth, recordLengthDepth, playLengthDepth;
     std::array<TezSlider,2> fxDepth;
     juce::ToggleButton fixedTake, tapeLag, grainSync, grainStretchFreeze, stretchFreeze, scrubSwitch, scanSwitch, tapeSync;
-    std::array<juce::ComboBox,2> fxType;
+    std::array<juce::ComboBox,2> fxType, fxPack;
     std::array<juce::ToggleButton,2> fxDelaySync;
-    std::array<int,2> lastShownFxSync { -1,-1 };
+    std::array<int,2> lastShownFxSync { -1,-1 }, lastShownFxPack { -1,-1 };
     std::vector<std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment>> fxButtonAttachments;
-    std::array<TezSlider,2> fxQ, fxMix, fxExtra;
+    std::array<TezSlider,2> fxQ, fxMix, fxExtra, fxTone, fxSpread;
+    juce::TextButton clockPlay, clockReset, clockMetronome;
+    juce::Slider clockBpm;
     std::array<juce::TextButton,4> tabs;
     std::array<int,2> lastShownFxType { -1, -1 };
     int selectedPage = 1, lastShownEngine = -1, lastShownRecordMode = -1, lastShownLiveKind = -1; bool engineMenuLive = false; bool lastShownTapeSync = false, globalSizeDragging = false, globalSizeSync = false;
@@ -247,9 +275,9 @@ private:
     juce::ToggleButton latch, playbackRetrigger;
     std::array<TezLaneButton,8> arm, liveMute, reverse;
     std::array<TezSlider,8> levels, secondaryLevels, thirdLevels;
-    std::array<juce::ComboBox,8> inputMenus;
+    std::array<TezInputMenu,8> inputMenus;
     void timerCallback() override;
-    unsigned lastAvailableInputs = ~0u;
+    unsigned lastAvailableInputs = ~0u, lastStandaloneDeviceRevision = ~0u;
     TezIconButton clear;
     using SA=juce::AudioProcessorValueTreeState::SliderAttachment;
     using BA=juce::AudioProcessorValueTreeState::ButtonAttachment;

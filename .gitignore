@@ -26,3 +26,6 @@
 *.dylib
 *.so
 .DS_Store
+
+# Local-only release workflow templates
+/JUCE/ci/local/

@@ -1,4 +1,4 @@
-name: Temporary 0.3.0 release builds
+name: Temporary 0.3.1 release builds (including standalone)
 on:
   workflow_dispatch:
   push:
@@ -22,7 +22,7 @@ jobs:
       - name: Build and test
         run: |
           cmake -S JUCE -B build-ci -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$GITHUB_WORKSPACE/juce-dependency"
-          cmake --build build-ci --target Tezcatlipoca_VST3 tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test -j 2
+          cmake --build build-ci --target Tezcatlipoca_VST3 Tezcatlipoca_Standalone tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test -j 2
           xvfb-run -a sh -c '
             openbox > /tmp/tez-openbox.log 2>&1 &
             ready=0
@@ -33,18 +33,19 @@ jobs:
             if [ "$ready" -ne 1 ]; then cat /tmp/tez-openbox.log; exit 1; fi
             ctest --test-dir build-ci --output-on-failure
           '
-      - name: Package loose VST3
+      - name: Package VST3 and standalone
         run: |
           mkdir -p dist/linux
           cp -a build-ci/Tezcatlipoca_artefacts/Release/VST3/Tezcatlipoca.vst3 dist/linux/
+          cp -a build-ci/Tezcatlipoca_artefacts/Release/Standalone/Tezcatlipoca dist/linux/
           cp LICENSE.txt dist/linux/
           cp JUCE/third_party/signalsmith/LICENSE.txt dist/linux/SIGNALSMITH-STRETCH-LICENSE.txt
           cp JUCE/third_party/signalsmith/signalsmith-linear/LICENSE.txt dist/linux/SIGNALSMITH-LINEAR-LICENSE.txt
-          tar -czf dist/Tezcatlipoca-0.3.0-linux-x86_64-vst3.tar.gz -C dist/linux .
+          tar -czf dist/Tezcatlipoca-0.3.1-linux-x86_64.tar.gz -C dist/linux .
       - uses: actions/upload-artifact@v4
         with:
-          name: Tezcatlipoca-0.3.0-linux-x86_64-vst3
-          path: dist/Tezcatlipoca-0.3.0-linux-x86_64-vst3.tar.gz
+          name: Tezcatlipoca-0.3.1-linux-x86_64
+          path: dist/Tezcatlipoca-0.3.1-linux-x86_64.tar.gz
           if-no-files-found: error
           retention-days: 1
   windows:
@@ -61,24 +62,25 @@ jobs:
         run: |
           cmake -S JUCE -B build-ci -A x64 "-DJUCE_PATH=$env:GITHUB_WORKSPACE/juce-dependency"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build build-ci --config Release --target Tezcatlipoca_VST3 tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test --parallel 2
+          cmake --build build-ci --config Release --target Tezcatlipoca_VST3 Tezcatlipoca_Standalone tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test --parallel 2
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:TEZ_TEST_TRACE = '1'
           ctest --test-dir build-ci -C Release --output-on-failure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Package loose VST3
+      - name: Package VST3 and standalone
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/windows | Out-Null
           Copy-Item -Recurse build-ci/Tezcatlipoca_artefacts/Release/VST3/Tezcatlipoca.vst3 dist/windows/
+          Copy-Item build-ci/Tezcatlipoca_artefacts/Release/Standalone/Tezcatlipoca.exe dist/windows/
           Copy-Item LICENSE.txt dist/windows/
           Copy-Item JUCE/third_party/signalsmith/LICENSE.txt dist/windows/SIGNALSMITH-STRETCH-LICENSE.txt
           Copy-Item JUCE/third_party/signalsmith/signalsmith-linear/LICENSE.txt dist/windows/SIGNALSMITH-LINEAR-LICENSE.txt
-          Compress-Archive -Path dist/windows/* -DestinationPath dist/Tezcatlipoca-0.3.0-windows-x64-vst3.zip
+          Compress-Archive -Path dist/windows/* -DestinationPath dist/Tezcatlipoca-0.3.1-windows-x64.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: Tezcatlipoca-0.3.0-windows-x64-vst3
-          path: dist/Tezcatlipoca-0.3.0-windows-x64-vst3.zip
+          name: Tezcatlipoca-0.3.1-windows-x64
+          path: dist/Tezcatlipoca-0.3.1-windows-x64.zip
           if-no-files-found: error
           retention-days: 1
   macos:
@@ -98,16 +100,16 @@ jobs:
           repository: juce-framework/JUCE
           ref: 078b1cd6110e974698dbb4c7e5151d16b08dde9b
           path: juce-dependency
-      - name: Build universal Audio Unit and VST3
+      - name: Build universal Audio Unit, VST3, and standalone
         run: |
           cmake -S JUCE -B build-ci -DCMAKE_BUILD_TYPE=Release -DJUCE_PATH="$GITHUB_WORKSPACE/juce-dependency" '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64'
-          cmake --build build-ci --target Tezcatlipoca_AU Tezcatlipoca_VST3 tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test -j 2
+          cmake --build build-ci --target Tezcatlipoca_AU Tezcatlipoca_VST3 Tezcatlipoca_Standalone tez_crossfade_test tez_granular_test tez_processor_test tez_stretch_test -j 2
           ctest --test-dir build-ci --output-on-failure
       - name: Sign and notarize installer
         run: bash JUCE/ci/package-macos.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Tezcatlipoca-0.3.0-macos-universal-installer
-          path: dist/Tezcatlipoca-0.3.0-macOS-Universal.pkg
+          name: Tezcatlipoca-0.3.1-macos-universal-installer
+          path: dist/Tezcatlipoca-0.3.1-macOS-Universal.pkg
           if-no-files-found: error
           retention-days: 1

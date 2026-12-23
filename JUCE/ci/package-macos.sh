@@ -10,7 +10,8 @@ done
 
 au="$GITHUB_WORKSPACE/build-ci/Tezcatlipoca_artefacts/Release/AU/Tezcatlipoca.component"
 vst3="$GITHUB_WORKSPACE/build-ci/Tezcatlipoca_artefacts/Release/VST3/Tezcatlipoca.vst3"
-for bundle in "$au" "$vst3"; do
+app="$GITHUB_WORKSPACE/build-ci/Tezcatlipoca_artefacts/Release/Standalone/Tezcatlipoca.app"
+for bundle in "$au" "$vst3" "$app"; do
   [[ -d "$bundle" ]] || { echo "Missing bundle: $bundle" >&2; exit 1; }
   lipo "$bundle/Contents/MacOS/Tezcatlipoca" -verify_arch arm64 x86_64
 done
@@ -37,16 +38,19 @@ for bundle in "$au" "$vst3"; do
   codesign --force --sign "$app_identity" --keychain "$keychain" --options runtime --timestamp "$bundle"
   codesign --verify --deep --strict --verbose=2 "$bundle"
 done
+codesign --force --sign "$app_identity" --keychain "$keychain" --options runtime --entitlements "$GITHUB_WORKSPACE/JUCE/ci/standalone-entitlements.plist" --timestamp "$app"
+codesign --verify --deep --strict --verbose=2 "$app"
 
 mkdir -p "$work/docs" "$GITHUB_WORKSPACE/dist"
 cp "$GITHUB_WORKSPACE/LICENSE.txt" "$work/docs/LICENSE.txt"
 cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/LICENSE.txt" "$work/docs/SIGNALSMITH-STRETCH-LICENSE.txt"
 cp "$GITHUB_WORKSPACE/JUCE/third_party/signalsmith/signalsmith-linear/LICENSE.txt" "$work/docs/SIGNALSMITH-LINEAR-LICENSE.txt"
-pkgbuild --component "$au" --install-location /Library/Audio/Plug-Ins/Components --identifier com.modularsamples.tezcatlipoca.au --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/au.pkg"
-pkgbuild --component "$vst3" --install-location /Library/Audio/Plug-Ins/VST3 --identifier com.modularsamples.tezcatlipoca.vst3 --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/vst3.pkg"
-pkgbuild --root "$work/docs" --install-location '/Library/Application Support/modularsamples/Tezcatlipoca' --identifier com.modularsamples.tezcatlipoca.notices --version 0.3.0 --sign "$installer_identity" --keychain "$keychain" "$work/notices.pkg"
-installer="$GITHUB_WORKSPACE/dist/Tezcatlipoca-0.3.0-macOS-Universal.pkg"
-productbuild --package "$work/au.pkg" --package "$work/vst3.pkg" --package "$work/notices.pkg" --sign "$installer_identity" --keychain "$keychain" "$installer"
+pkgbuild --component "$au" --install-location /Library/Audio/Plug-Ins/Components --identifier com.modularsamples.tezcatlipoca.au --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/au.pkg"
+pkgbuild --component "$vst3" --install-location /Library/Audio/Plug-Ins/VST3 --identifier com.modularsamples.tezcatlipoca.vst3 --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/vst3.pkg"
+pkgbuild --component "$app" --install-location /Applications --identifier com.modularsamples.tezcatlipoca.standalone --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/app.pkg"
+pkgbuild --root "$work/docs" --install-location '/Library/Application Support/modularsamples/Tezcatlipoca' --identifier com.modularsamples.tezcatlipoca.notices --version 0.3.1 --sign "$installer_identity" --keychain "$keychain" "$work/notices.pkg"
+installer="$GITHUB_WORKSPACE/dist/Tezcatlipoca-0.3.1-macOS-Universal.pkg"
+productbuild --package "$work/au.pkg" --package "$work/vst3.pkg" --package "$work/app.pkg" --package "$work/notices.pkg" --sign "$installer_identity" --keychain "$keychain" "$installer"
 pkgutil --check-signature "$installer"
 xcrun notarytool submit "$installer" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --wait
 xcrun stapler staple "$installer"

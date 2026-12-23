@@ -18,9 +18,15 @@ public:
         phase+=0.19/rate; if(phase>=1.0) phase-=1.0;
         return std::exp2((double)amount*0.25*std::sin(phase*juce::MathConstants<double>::twoPi)/12.0);
     }
-    void configure(float d, float q, float f, double bpm) noexcept {
+    static int feedbackDelaySamples(double sourceSamples, int capacity) noexcept {
+        const double available=juce::jmax(1,capacity-1);
+        if(!std::isfinite(sourceSamples) || sourceSamples<=1.0) return 1;
+        const double subdivisions=std::ceil(sourceSamples/available);
+        return juce::jlimit(1,(int)available,(int)std::round(sourceSamples/subdivisions));
+    }
+    void configure(float d, float q, float f, double delaySamples) noexcept {
         dirt=juce::jlimit(0.0f,1.0f,d); quality=juce::jlimit(0.0f,1.0f,q); feedback=juce::jlimit(0.0f,0.95f,f*0.9f);
-        duration=juce::jlimit(1,delay.getNumSamples()-1,(int)std::round(rate*15.0/bpm));
+        duration=feedbackDelaySamples(delaySamples,delay.getNumSamples());
         const float cutoff=juce::jmin((float)rate*0.45f,1800.0f+quality*quality*16200.0f); alpha=1.0f-std::exp(-juce::MathConstants<float>::twoPi*cutoff/(float)rate);
         drive=1.0f+dirt*5.0f; gain=1.0f/std::sqrt(drive);
         // Keep the feedback loop stable even when saturation boosts quiet signals.
